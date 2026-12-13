@@ -49,7 +49,7 @@
     display: flex; align-items: center; justify-content: center;
     font-weight: 800; font-size: 18px; color: #fff;
   }
-  .brand h1 { margin: 0; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .badge-free {
     font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
     text-transform: uppercase; background: #fef3c7; color: #92400e;
@@ -114,6 +114,11 @@
   .limit-alert.show { display: block; }
   .limit-alert strong { display: block; font-size: 13px; margin-bottom: 4px; }
   .limit-alert a { color: #b91c1c; font-weight: 700; text-decoration: underline; }
+  .limit-cta-btn {
+    display: inline-block; margin-top: 8px; background: #dc2626; color: #fff !important;
+    text-decoration: none !important; padding: 7px 11px; border-radius: 7px; font-weight: 700;
+  }
+  .limit-cta-btn:hover { background: #b91c1c; }
 
   .section-box {
     border: 1px solid #e2e8f0; border-radius: 10px; padding: 13px;
@@ -271,6 +276,8 @@
     display: flex; justify-content: space-between; align-items: center;
     font-size: 11px; color: #475569; position: relative; z-index: 2;
   }
+  .ws-footer a { color: #1e3a8a; font-weight: 700; text-decoration: none; }
+  .ws-footer a:hover { text-decoration: underline; }
 
   .watermark-overlay {
     position: absolute; inset: 0; pointer-events: none; z-index: 1;
@@ -316,7 +323,7 @@
     </div>
   </div>
   <div class="header-actions">
-    <a class="btn btn-upgrade" href="https://muhammadriadi.gumroad.com" target="_blank" rel="noopener">Unlock Unlimited Pro</a>
+    <a class="btn btn-upgrade" href="https://muhammadriadi.gumroad.com/l/LexiMontessori-Studio-PRO" target="_blank" rel="noopener">Unlock Unlimited Pro</a>
     <button class="btn btn-pdf" id="btnPdf" type="button" onclick="handleExport('pdf')">Download PDF</button>
     <button class="btn btn-png" id="btnPng" type="button" onclick="handleExport('png')">Export PNG</button>
     <button class="btn btn-print" id="btnPrint" type="button" onclick="handleExport('print')">Print</button>
@@ -328,13 +335,14 @@
     <div class="upgrade-banner">
       <h3>Free Trial: Max 5 Downloads</h3>
       <p>Try up to 5 exports for free. Upgrade to Pro for unlimited downloads, no watermark &amp; commercial license.</p>
-      <a href="https://muhammadriadi.gumroad.com" target="_blank" rel="noopener">Get Pro Version on Gumroad ($14) &rarr;</a>
+      <a href="https://muhammadriadi.gumroad.com/l/LexiMontessori-Studio-PRO" target="_blank" rel="noopener">Get Pro Version on Gumroad &rarr;</a>
     </div>
 
     <div class="limit-alert" id="limitAlert">
       <strong>Free Download Limit Reached (5 / 5 Used)</strong>
-      You have used all 5 free downloads on this browser.
-      <a href="https://muhammadriadi.gumroad.com" target="_blank" rel="noopener">Upgrade to Pro</a> for unlimited exports.
+      You have used all 5 free downloads on this browser. Click below to open the Pro checkout page and unlock unlimited exports.
+      <br>
+      <a class="limit-cta-btn" href="https://muhammadriadi.gumroad.com/l/LexiMontessori-Studio-PRO" target="_blank" rel="noopener">Buy LexiMontessori Studio PRO &rarr;</a>
     </div>
 
     <div class="section-box">
@@ -420,7 +428,7 @@
       <div class="watermark-overlay" aria-hidden="true">
         <span>FREE TRIAL &bull; LEXIMONTESSORI STUDIO</span>
         <span>UPGRADE TO PRO FOR UNLIMITED EXPORTS</span>
-        <span>MUHAMMADRIADI.GUMROAD.COM</span>
+        <span>GUMROAD.COM/L/LEXIMONTESSORI-STUDIO-PRO</span>
       </div>
       <div>
         <div class="ws-header">
@@ -440,7 +448,7 @@
 
       <div class="ws-footer">
         <span>Montessori &amp; Dyslexia Accessible Learning Resource</span>
-        <span>Free Trial (Max 5 Downloads) &bull; Pro at muhammadriadi.gumroad.com</span>
+        <span>Free Trial (Max 5 Downloads) &bull; <a href="https://muhammadriadi.gumroad.com/l/LexiMontessori-Studio-PRO" target="_blank" rel="noopener">Unlock PRO</a></span>
       </div>
     </div>
   </main>
@@ -451,6 +459,7 @@
 <script>
   const MAX_FREE_DOWNLOADS = 5;
   const QUOTA_STORAGE_KEY = 'leximontessori_free_downloads_used_v1';
+  const PRO_CHECKOUT_URL = 'https://muhammadriadi.gumroad.com/l/LexiMontessori-Studio-PRO';
 
   let selectedPaperTint = '#ffffff';
 
@@ -527,8 +536,9 @@
 
   async function handleExport(actionType) {
     if (getRemainingDownloads() <= 0) {
-      showToast(`Free limit (${MAX_FREE_DOWNLOADS} downloads) reached! Upgrade to Pro.`);
+      showToast(`Free limit reached! Opening Pro checkout...`);
       document.getElementById('limitAlert').classList.add('show');
+      window.open(PRO_CHECKOUT_URL, '_blank', 'noopener');
       return;
     }
 
