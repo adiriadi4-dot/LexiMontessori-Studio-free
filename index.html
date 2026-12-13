@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LexiMontessori Studio (Free Demo Edition)</title>
+<title>LexiMontessori Studio (Free Limited — 5 Downloads)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Comic+Neue:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -54,6 +54,13 @@
     font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
     text-transform: uppercase; background: #fef3c7; color: #92400e;
   }
+  .quota-pill {
+    font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    background: #1e293b; border: 1px solid #475569; color: #f8fafc;
+  }
+  .quota-pill.depleted {
+    background: #7f1d1d; border-color: #ef4444; color: #fecaca;
+  }
   .brand p { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
 
   .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -64,11 +71,12 @@
   }
   .btn:active { transform: scale(0.98); }
   .btn-pdf { background: #2563eb; color: #fff; }
-  .btn-pdf:hover { background: #1d4ed8; }
+  .btn-pdf:hover:not(:disabled) { background: #1d4ed8; }
   .btn-png { background: #0d9488; color: #fff; }
-  .btn-png:hover { background: #0f766e; }
+  .btn-png:hover:not(:disabled) { background: #0f766e; }
   .btn-print { background: #334155; color: #fff; border: 1px solid #475569; }
-  .btn-print:hover { background: #475569; }
+  .btn-print:hover:not(:disabled) { background: #475569; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-upgrade {
     background: linear-gradient(135deg, #f59e0b, #ea580c);
     color: #fff; box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
@@ -97,6 +105,15 @@
     font-weight: 700; font-size: 13px; padding: 9px 12px; border-radius: 8px; text-decoration: none;
   }
   .upgrade-banner a:hover { background: #b45309; }
+
+  .limit-alert {
+    display: none;
+    background: #fef2f2; border: 1.5px solid #ef4444; color: #991b1b;
+    border-radius: 10px; padding: 12px; margin-bottom: 14px; font-size: 12px; line-height: 1.45;
+  }
+  .limit-alert.show { display: block; }
+  .limit-alert strong { display: block; font-size: 13px; margin-bottom: 4px; }
+  .limit-alert a { color: #b91c1c; font-weight: 700; text-decoration: underline; }
 
   .section-box {
     border: 1px solid #e2e8f0; border-radius: 10px; padding: 13px;
@@ -143,7 +160,7 @@
   }
   .status-bar {
     width: 100%; max-width: 816px; display: flex; justify-content: space-between;
-    align-items: center; margin-bottom: 12px; font-size: 12px; color: #475569;
+    align-items: center; margin-bottom: 12px; font-size: 12px; color: #475569; gap: 8px; flex-wrap: wrap;
   }
 
   #worksheet-page {
@@ -290,24 +307,34 @@
   <div class="brand">
     <div class="brand-logo">LM</div>
     <div>
-      <h1>LexiMontessori Studio <span class="badge-free">Free Demo</span></h1>
+      <h1>
+        LexiMontessori Studio
+        <span class="badge-free">Free Trial</span>
+        <span class="quota-pill" id="quotaBadge">Downloads Left: 5 / 5</span>
+      </h1>
       <p>Dyslexia-Friendly &amp; Montessori Printable Worksheet Generator (100% Client-Side)</p>
     </div>
   </div>
   <div class="header-actions">
-    <a class="btn btn-upgrade" href="https://muhammadriadi.gumroad.com" target="_blank" rel="noopener">Unlock Pro (No Watermark)</a>
-    <button class="btn btn-pdf" type="button" onclick="downloadPDF()">Download PDF</button>
-    <button class="btn btn-png" type="button" onclick="downloadPNG()">Export PNG</button>
-    <button class="btn btn-print" type="button" onclick="printWorksheet()">Print</button>
+    <a class="btn btn-upgrade" href="https://muhammadriadi.gumroad.com" target="_blank" rel="noopener">Unlock Unlimited Pro</a>
+    <button class="btn btn-pdf" id="btnPdf" type="button" onclick="handleExport('pdf')">Download PDF</button>
+    <button class="btn btn-png" id="btnPng" type="button" onclick="handleExport('png')">Export PNG</button>
+    <button class="btn btn-print" id="btnPrint" type="button" onclick="handleExport('print')">Print</button>
   </div>
 </header>
 
 <div class="workspace">
   <aside class="sidebar">
     <div class="upgrade-banner">
-      <h3>Free Demo Edition (Watermarked)</h3>
-      <p>Want clean, watermark-free worksheets + Commercial Etsy/TpT Selling License?</p>
+      <h3>Free Trial: Max 5 Downloads</h3>
+      <p>Try up to 5 exports for free. Upgrade to Pro for unlimited downloads, no watermark &amp; commercial license.</p>
       <a href="https://muhammadriadi.gumroad.com" target="_blank" rel="noopener">Get Pro Version on Gumroad ($14) &rarr;</a>
+    </div>
+
+    <div class="limit-alert" id="limitAlert">
+      <strong>Free Download Limit Reached (5 / 5 Used)</strong>
+      You have used all 5 free downloads on this browser.
+      <a href="https://muhammadriadi.gumroad.com" target="_blank" rel="noopener">Upgrade to Pro</a> for unlimited exports.
     </div>
 
     <div class="section-box">
@@ -386,13 +413,13 @@
   <main class="preview-stage">
     <div class="status-bar">
       <span>Live Print Preview — Exact Page Ratio</span>
-      <span>Free Demo (Includes Watermark)</span>
+      <span id="statusQuotaText">Free Trial: 5 downloads remaining</span>
     </div>
 
     <div id="worksheet-page" class="paper-letter font-lexend">
       <div class="watermark-overlay" aria-hidden="true">
-        <span>FREE DEMO &bull; LEXIMONTESSORI STUDIO</span>
-        <span>UPGRADE TO PRO TO REMOVE WATERMARK</span>
+        <span>FREE TRIAL &bull; LEXIMONTESSORI STUDIO</span>
+        <span>UPGRADE TO PRO FOR UNLIMITED EXPORTS</span>
         <span>MUHAMMADRIADI.GUMROAD.COM</span>
       </div>
       <div>
@@ -413,7 +440,7 @@
 
       <div class="ws-footer">
         <span>Montessori &amp; Dyslexia Accessible Learning Resource</span>
-        <span>Free Demo &bull; Unlock Pro at muhammadriadi.gumroad.com</span>
+        <span>Free Trial (Max 5 Downloads) &bull; Pro at muhammadriadi.gumroad.com</span>
       </div>
     </div>
   </main>
@@ -422,6 +449,9 @@
 <div id="toast"></div>
 
 <script>
+  const MAX_FREE_DOWNLOADS = 5;
+  const QUOTA_STORAGE_KEY = 'leximontessori_free_downloads_used_v1';
+
   let selectedPaperTint = '#ffffff';
 
   const presets = {
@@ -458,6 +488,59 @@
     mathStyle: "tenframes",
     mathProblems: presets.math.tenframes
   };
+
+  function getUsedDownloads() {
+    const raw = localStorage.getItem(QUOTA_STORAGE_KEY);
+    const parsed = parseInt(raw || '0', 10);
+    return Number.isNaN(parsed) ? 0 : Math.max(0, parsed);
+  }
+
+  function getRemainingDownloads() {
+    return Math.max(0, MAX_FREE_DOWNLOADS - getUsedDownloads());
+  }
+
+  function consumeDownloadQuota() {
+    const nextUsed = Math.min(MAX_FREE_DOWNLOADS, getUsedDownloads() + 1);
+    localStorage.setItem(QUOTA_STORAGE_KEY, String(nextUsed));
+    updateQuotaUI();
+  }
+
+  function updateQuotaUI() {
+    const remaining = getRemainingDownloads();
+    const badge = document.getElementById('quotaBadge');
+    const statusText = document.getElementById('statusQuotaText');
+    const alertBox = document.getElementById('limitAlert');
+    const btnPdf = document.getElementById('btnPdf');
+    const btnPng = document.getElementById('btnPng');
+    const btnPrint = document.getElementById('btnPrint');
+
+    badge.textContent = `Downloads Left: ${remaining} / ${MAX_FREE_DOWNLOADS}`;
+    statusText.textContent = `Free Trial: ${remaining} of ${MAX_FREE_DOWNLOADS} downloads remaining`;
+
+    const isDepleted = remaining <= 0;
+    badge.classList.toggle('depleted', isDepleted);
+    alertBox.classList.toggle('show', isDepleted);
+    btnPdf.disabled = isDepleted;
+    btnPng.disabled = isDepleted;
+    btnPrint.disabled = isDepleted;
+  }
+
+  async function handleExport(actionType) {
+    if (getRemainingDownloads() <= 0) {
+      showToast(`Free limit (${MAX_FREE_DOWNLOADS} downloads) reached! Upgrade to Pro.`);
+      document.getElementById('limitAlert').classList.add('show');
+      return;
+    }
+
+    if (actionType === 'pdf') {
+      await downloadPDF();
+    } else if (actionType === 'png') {
+      await downloadPNG();
+    } else if (actionType === 'print') {
+      consumeDownloadQuota();
+      window.print();
+    }
+  }
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -761,11 +844,11 @@
       }
       const offsetX = (pdfW - drawW) / 2;
       pdf.addImage(imgData, 'PNG', offsetX, 0, drawW, drawH);
-      pdf.save(`LexiMontessori-Free-${paper.toUpperCase()}.pdf`);
+      pdf.save(`LexiMontessori-Trial-${paper.toUpperCase()}.pdf`);
+      consumeDownloadQuota();
       showToast('PDF downloaded!');
     } catch (e) {
-      showToast('Opening print dialog...');
-      printWorksheet();
+      showToast('PDF export failed.');
     }
   }
 
@@ -774,27 +857,21 @@
       showToast('Rendering PNG...');
       const canvas = await captureWorksheetCanvas(2);
       const link = document.createElement('a');
-      link.download = 'LexiMontessori-Free.png';
+      link.download = 'LexiMontessori-Trial.png';
       link.href = canvas.toDataURL('image/png');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      consumeDownloadQuota();
       showToast('PNG downloaded!');
     } catch (e) {
       showToast('PNG export failed.');
     }
   }
 
-  function printWorksheet() {
-    try {
-      window.print();
-    } catch (e) {
-      downloadPDF();
-    }
-  }
-
   buildContentControls();
   renderWorksheet();
+  updateQuotaUI();
 </script>
 </body>
 </html>
